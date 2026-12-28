@@ -1,0 +1,256 @@
+using Toybox.WatchUi;
+using Toybox.Graphics;
+using Toybox.System;
+using Toybox.Lang;
+using Toybox.Math;
+using Toybox.Time;
+using Toybox.Time.Gregorian;
+using Toybox.ActivityMonitor;
+using Toybox.UserProfile;
+using Toybox.Application;
+
+const DEFAULT_KCAL_PER_SLICE = 288.0;
+
+// Screenshot switches (sed-replaced by the capture script).
+const SHOT_KCAL = -1.0;    // >= 0: pretend this many active kcal were burned today
+const SHOT_SLEEP = false;  // true: draw the low-power (always-on) screen
+
+const C_ACCENT = 0xFFAA00;
+const C_DIM = 0xAAAAAA;
+
+// The "Calories per slice" setting, or the default if it is unset or invalid.
+function readKcalPerSlice() {
+    var v = null;
+    try {
+        v = Application.Properties.getValue("kcalPerSlice");
+    } catch (e) {
+        v = null;
+    }
+    if (v instanceof Lang.String) {
+        v = v.toFloat();
+    }
+    if ((v instanceof Lang.Number || v instanceof Lang.Float) && v >= 10) {
+        return v.toFloat();
+    }
+    return DEFAULT_KCAL_PER_SLICE;
+}
+
+// "Slice" watch face: big time, today's pizza slice filling up below it as active calories
+// are burned, the number of whole slices in a badge, then kcal / steps / battery.
+class PizzaFaceView extends WatchUi.WatchFace {
+
+    hidden var mW = 0;
+    hidden var mH = 0;
+    hidden var mColor = null;
+    hidden var mGhost = null;
+    hidden var mKcalPerSlice = DEFAULT_KCAL_PER_SLICE;
+    hidden var mSleep = false;
+    hidden var mBurnIn = false;
+    hidden var mSub = null;   // Instinct-style round subscreen (top right), or null
+
+    function initialize() {
+        WatchFace.initialize();
+        mKcalPerSlice = readKcalPerSlice();
+        var s = System.getDeviceSettings();
+        mBurnIn = (s has :requiresBurnInProtection) && s.requiresBurnInProtection;
+    }
+
+    function onSettingsChanged() {
+        mKcalPerSlice = readKcalPerSlice();
+    }
+
+    function onLayout(dc) {
+        mW = dc.getWidth();
+        mH = dc.getHeight();
+        mSub = (WatchUi has :getSubscreen) ? WatchUi.getSubscreen() : null;
+        // The largest slice bitmap that is at most ~27% of the screen height.
+        var ids = [[Rez.Drawables.slice116, Rez.Drawables.ghost116, 116],
+                   [Rez.Drawables.slice90, Rez.Drawables.ghost90, 90],
+                   [Rez.Drawables.slice70, Rez.Drawables.ghost70, 70],
+                   [Rez.Drawables.slice54, Rez.Drawables.ghost54, 54]];
+        var pick = ids[ids.size() - 1];
+        for (var i = 0; i < ids.size(); i++) {
+            if (ids[i][2] <= mH * 0.27) {
+                pick = ids[i];
+                break;
+            }
+        }
+        mColor = WatchUi.loadResource(pick[0]);
+        mGhost = WatchUi.loadResource(pick[1]);
+    }
+
+    function onEnterSleep() {
+        mSleep = true;
+        WatchUi.requestUpdate();
+    }
+
+    function onExitSleep() {
+        mSleep = false;
+        WatchUi.requestUpdate();
+    }
+
+    // Active calories today: the day's total minus the resting (BMR) share so far, so the
+    // slice starts empty every morning. BMR from the user profile (Mifflin-St Jeor).
+    hidden function activeKcal() {
+        if (SHOT_KCAL >= 0) {
+            return SHOT_KCAL;
+        }
+        var info = ActivityMonitor.getInfo();
+        var total = (info has :calories && info.calories != null) ? info.calories : 0;
+        var p = UserProfile.getProfile();
+        var bmr = 1600.0;
+        if (p.weight != null && p.height != null && p.birthYear != null) {
+            var age = Gregorian.info(Time.now(), Time.FORMAT_SHORT).year - p.birthYear;
+            bmr = 10.0 * p.weight / 1000.0 + 6.25 * p.height - 5.0 * age
+                + (p.gender == UserProfile.GENDER_FEMALE ? -161.0 : 5.0);
+        }
+        var c = System.getClockTime();
+        var dayFrac = (c.hour * 3600 + c.min * 60 + c.sec) / 86400.0;
+        var active = total - bmr * dayFrac;
+        return active > 0 ? active : 0.0;
+    }
+
+    hidden function timeString() {
+        var c = System.getClockTime();
+        var h = c.hour;
+        if (!System.getDeviceSettings().is24Hour) {
+            h = h % 12;
+            if (h == 0) {
+                h = 12;
+            }
+        }
+        return h.format("%d") + ":" + c.min.format("%02d");
+    }
+
+    hidden function dateString() {
+        var d = Gregorian.info(Time.now(), Time.FORMAT_MEDIUM);
+        return (d.day_of_week + " " + d.day).toUpper();
+    }
+
+    // The largest number font whose text fits in maxW.
+    hidden function fitFont(dc, text, maxW, fonts) {
+        for (var i = 0; i < fonts.size(); i++) {
+            if (dc.getTextWidthInPixels(text, fonts[i]) <= maxW) {
+                return fonts[i];
+            }
+        }
+        return fonts[fonts.size() - 1];
+    }
+
+    function onUpdate(dc) {
+        dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
+        dc.clear();
+        if ((mSleep || SHOT_SLEEP) && mBurnIn) {
+            drawLowPower(dc);
+            return;
+        }
+        var cx = mW / 2;
+        var kcal = activeKcal();
+        var n = kcal / mKcalPerSlice;
+
+        if (mSub != null) {
+            drawTimeWithSubscreen(dc);
+        } else {
+            dc.setColor(C_DIM, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(cx, mH * 0.15, Graphics.FONT_TINY, dateString(), Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+            var t = timeString();
+            dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(cx, mH * 0.31, fitFont(dc, t, mW * 0.62,
+                [Graphics.FONT_NUMBER_THAI_HOT, Graphics.FONT_NUMBER_HOT, Graphics.FONT_NUMBER_MEDIUM]),
+                t, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        }
+
+        drawSlice(dc, cx, n);
+
+        dc.setColor(C_ACCENT, Graphics.COLOR_TRANSPARENT);
+        var label = n.format("%.1f") + ((n >= 0.95 && n < 1.05) ? " slice" : " slices");
+        dc.drawText(cx, mH * 0.76, Graphics.FONT_SMALL, label, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        var info = ActivityMonitor.getInfo();
+        var steps = (info.steps != null) ? info.steps : 0;
+        var batt = System.getSystemStats().battery;
+        // Use the longest wording that fits the screen width at that height (round bezels).
+        var y = mH * 0.86;
+        var room = mW * 0.92;
+        var shape = System.getDeviceSettings().screenShape;
+        if (shape != System.SCREEN_SHAPE_RECTANGLE) {
+            var d = y - mH / 2.0;
+            var r = mW / 2.0;
+            room = (r * r > d * d) ? 2 * Math.sqrt(r * r - d * d) * 0.9 : 0;
+        }
+        var k = kcal.toNumber() + " kcal";
+        var b = batt.toNumber() + "%";
+        var lines = [k + "  " + steps + " steps  " + b, k + "  " + steps + "  " + b, k + "  " + b, k];
+        var line = lines[lines.size() - 1];
+        for (var i = 0; i < lines.size(); i++) {
+            if (dc.getTextWidthInPixels(lines[i], Graphics.FONT_XTINY) <= room) {
+                line = lines[i];
+                break;
+            }
+        }
+        dc.setColor(C_DIM, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(cx, y, Graphics.FONT_XTINY, line, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+    }
+
+    // Instinct-style watches: the date goes in the round subscreen at the top right and the
+    // time to its left.
+    hidden function drawTimeWithSubscreen(dc) {
+        var sx = mSub.x + mSub.width / 2.0;
+        var sy = mSub.y + mSub.height / 2.0;
+        var d = Gregorian.info(Time.now(), Time.FORMAT_MEDIUM);
+        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(sx, sy - mSub.height * 0.2, Graphics.FONT_XTINY, d.day_of_week.toString().toUpper(),
+            Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        dc.drawText(sx, sy + mSub.height * 0.15, Graphics.FONT_SMALL, d.day.toString(),
+            Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        var t = timeString();
+        var left = mW * 0.12;
+        var right = mSub.x - mW * 0.02;
+        dc.drawText((left + right) / 2, mH * 0.33, fitFont(dc, t, right - left,
+            [Graphics.FONT_NUMBER_HOT, Graphics.FONT_NUMBER_MEDIUM, Graphics.FONT_NUMBER_MILD]),
+            t, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+    }
+
+    // The current slice fills from the tip to the crust; whole slices go in a badge.
+    hidden function drawSlice(dc, cx, n) {
+        var whole = n.toNumber();
+        var frac = n - whole;
+        var sw = mColor.getWidth();
+        var sh = mColor.getHeight();
+        var x = cx - sw / 2;
+        var y = (mH * 0.58 - sh / 2).toNumber();
+        dc.drawBitmap(x, y, mGhost);
+        if (frac > 0) {
+            // The slice is roughly a triangle with its tip on the left: area grows with width squared.
+            dc.setClip(x, y, (sw * Math.sqrt(frac)).toNumber() + 1, sh);
+            dc.drawBitmap(x, y, mColor);
+            dc.clearClip();
+        }
+        if (whole > 0) {
+            var s = whole.toString();
+            var font = Graphics.FONT_XTINY;
+            var dims = dc.getTextDimensions(s, font) as Lang.Array<Lang.Number>;
+            var r = (dims[1] * 0.55 > dims[0] * 0.5 + 3) ? dims[1] * 0.55 : dims[0] * 0.5 + 3;
+            var bx = x + sw * 0.92;
+            var by = y + sh * 0.12;
+            dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
+            dc.fillCircle(bx, by, r + 2);
+            dc.setColor(C_ACCENT, Graphics.COLOR_TRANSPARENT);
+            dc.fillCircle(bx, by, r);
+            dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(bx, by, font, s, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        }
+    }
+
+    // Always-on screen on AMOLED watches: only the time, dim grey, moved a little every minute
+    // so no pixel stays lit (burn-in protection keeps under ~10% of pixels on).
+    hidden function drawLowPower(dc) {
+        var t = timeString();
+        var m = System.getClockTime().min;
+        var dx = ((m % 5) - 2) * mW * 0.02;
+        var dy = (((m / 5) % 5) - 2) * mH * 0.02;
+        dc.setColor(0x555555, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(mW / 2 + dx, mH * 0.42 + dy, fitFont(dc, t, mW * 0.45,
+            [Graphics.FONT_NUMBER_MEDIUM, Graphics.FONT_NUMBER_MILD, Graphics.FONT_LARGE]),
+            t, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+    }
+}

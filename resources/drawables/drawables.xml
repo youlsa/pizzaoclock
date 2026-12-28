@@ -1,0 +1,11 @@
+<drawables>
+    <bitmap id="LauncherIcon" filename="launcher_icon.png" />
+    <bitmap id="slice54" filename="slice54.png" />
+    <bitmap id="ghost54" filename="ghost54.png" />
+    <bitmap id="slice70" filename="slice70.png" />
+    <bitmap id="ghost70" filename="ghost70.png" />
+    <bitmap id="slice90" filename="slice90.png" />
+    <bitmap id="ghost90" filename="ghost90.png" />
+    <bitmap id="slice116" filename="slice116.png" />
+    <bitmap id="ghost116" filename="ghost116.png" />
+</drawables>
