@@ -89,6 +89,7 @@ Version 1.0.0
 | File | Use |
 |---|---|
 | `store-icon-500.png` | App icon (500x500) |
+| `cover-500.png` | Cover image (500x500): the fenix 7 from 03-badge on white |
 | `store-icon-128.png` | On-device store icon (128x128, optional) |
 | `01-pizza-oclock.png` ... `06-wanna-pizza.png` | Screenshots (800x1000, each under 150 KB) |
 
