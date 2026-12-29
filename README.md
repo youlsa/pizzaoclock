@@ -59,6 +59,10 @@ Forerunner 45, Swim 2) are left out.
 
 - `resources/drawables/slice*.png`, `ghost*.png`: the pizza slice in colour and as a grey
   ghost, made by `art/make_slices.py` from `art/pizza_orig.png` (the same art as Wanna Pizza?).
+- `resources-mono/`: black-and-white slices for 1-bit screens (Instinct, Descent G1), made by
+  `python3 art/make_mono.py resources-mono/drawables 54,70,90,116 --dark`: a white slice with
+  black toppings, and the part not earned yet as a white outline. `art/make_icons.py` adds the
+  folder to those devices in `monkey.jungle`.
 - Launcher icons: `python3 art/make_icons.py` draws one per device icon size into
   `resources-icon-<W>x<H>/` and rewrites the generated block in `monkey.jungle`.
 - Store icons: `python3 art/make_store_icon.py store`.

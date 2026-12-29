@@ -65,9 +65,15 @@ for w, h in sorted(set(sizes.values()) - {default}):
         f.write(f'<!-- {w}x{h} launcher icon, made by art/make_icons.py -->\n<drawables>\n'
                 '    <bitmap id="LauncherIcon" filename="launcher_icon.png" />\n</drawables>\n')
 
+def mono(d):
+    # 1-bit screens (Instinct and the like) get black-and-white slices: resources-mono, made by
+    # art/make_mono.py
+    return json.load(open(f'{DEVICES}/{d}/compiler.json')).get('bitsPerPixel') == 1
+
 lines = []
 for d in ids:
     extra = (['resources-ciq1'] if d in CIQ1 else []) + \
+            (['resources-mono'] if mono(d) else []) + \
             ([f'resources-icon-{sizes[d][0]}x{sizes[d][1]}'] if sizes[d] != default else [])
     if extra:
         lines.append(f'{d}.resourcePath = $({d}.resourcePath);' + ';'.join(extra))

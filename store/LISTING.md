@@ -65,6 +65,16 @@ Pizza O'Clock은 무료 오픈소스입니다: https://github.com/youlsa/pizzaoc
 ## What's New
 
 ```
+Version 1.0.2
+• Instinct and other black-and-white watches: new crisp black-and-white pizza art. The part you have not earned yet shows as an outline.
+```
+
+```
+버전 1.0.2
+• Instinct 등 흑백 화면 기종: 흑백에서 선명하게 보이도록 피자 그림을 새로 그렸습니다. 아직 얻지 못한 부분은 윤곽선으로 보입니다.
+```
+
+```
 Version 1.0.1
 • Instinct: bigger time across the middle; the pizza slice moves to the top left.
 ```
