@@ -149,7 +149,7 @@ class PizzaFaceView extends WatchUi.WatchFace {
         var n = kcal / mKcalPerSlice;
 
         if (mSub != null) {
-            drawTimeWithSubscreen(dc);
+            drawWithSubscreen(dc, n);
         } else {
             dc.setColor(C_DIM, Graphics.COLOR_TRANSPARENT);
             dc.drawText(cx, mH * 0.15, Graphics.FONT_TINY, dateString(), Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
@@ -158,9 +158,8 @@ class PizzaFaceView extends WatchUi.WatchFace {
             dc.drawText(cx, mH * 0.31, fitFont(dc, t, mW * 0.62,
                 [Graphics.FONT_NUMBER_THAI_HOT, Graphics.FONT_NUMBER_HOT, Graphics.FONT_NUMBER_MEDIUM]),
                 t, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+            drawSlice(dc, cx, mH * 0.58, n);
         }
-
-        drawSlice(dc, cx, n);
 
         dc.setColor(C_ACCENT, Graphics.COLOR_TRANSPARENT);
         var label = n.format("%.1f") + ((n >= 0.95 && n < 1.05) ? " slice" : " slices");
@@ -191,9 +190,9 @@ class PizzaFaceView extends WatchUi.WatchFace {
         dc.drawText(cx, y, Graphics.FONT_XTINY, line, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
     }
 
-    // Instinct-style watches: the date goes in the round subscreen at the top right and the
-    // time to its left.
-    hidden function drawTimeWithSubscreen(dc) {
+    // Instinct-style watches: the date goes in the round subscreen at the top right, the slice
+    // to its left, and the time big across the middle.
+    hidden function drawWithSubscreen(dc, n) {
         var sx = mSub.x + mSub.width / 2.0;
         var sy = mSub.y + mSub.height / 2.0;
         var d = Gregorian.info(Time.now(), Time.FORMAT_MEDIUM);
@@ -202,22 +201,31 @@ class PizzaFaceView extends WatchUi.WatchFace {
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
         dc.drawText(sx, sy + mSub.height * 0.15, Graphics.FONT_SMALL, d.day.toString(),
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
-        var t = timeString();
         var left = mW * 0.12;
         var right = mSub.x - mW * 0.02;
-        dc.drawText((left + right) / 2, mH * 0.33, fitFont(dc, t, right - left,
-            [Graphics.FONT_NUMBER_HOT, Graphics.FONT_NUMBER_MEDIUM, Graphics.FONT_NUMBER_MILD]),
+        // keep the slice's badge clear of the subscreen ring and the slice off the top corner
+        var sw = mColor.getWidth();
+        var cx = (left + right) / 2;
+        var maxCx = mSub.x - sw * 0.42 - mW * 0.08;
+        if (cx > maxCx) {
+            cx = maxCx;
+        }
+        drawSlice(dc, cx, sy + mSub.height * 0.12, n);
+        var t = timeString();
+        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(mW / 2, mH * 0.565, fitFont(dc, t, mW * 0.84,
+            [Graphics.FONT_NUMBER_THAI_HOT, Graphics.FONT_NUMBER_HOT, Graphics.FONT_NUMBER_MEDIUM]),
             t, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
     }
 
     // The current slice fills from the tip to the crust; whole slices go in a badge.
-    hidden function drawSlice(dc, cx, n) {
+    hidden function drawSlice(dc, cx, cy, n) {
         var whole = n.toNumber();
         var frac = n - whole;
         var sw = mColor.getWidth();
         var sh = mColor.getHeight();
-        var x = cx - sw / 2;
-        var y = (mH * 0.58 - sh / 2).toNumber();
+        var x = (cx - sw / 2).toNumber();
+        var y = (cy - sh / 2).toNumber();
         dc.drawBitmap(x, y, mGhost);
         if (frac > 0) {
             // The slice is roughly a triangle with its tip on the left: area grows with width squared.

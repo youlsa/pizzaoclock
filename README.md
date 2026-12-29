@@ -14,7 +14,8 @@ slices. It is the watch-face sibling of the
 - `1.6 slices`, then active kcal, steps and battery.
 
 On AMOLED watches the always-on screen shows only a dim clock that moves a little every
-minute (burn-in protection). Instinct-style watches put the date in the round subscreen.
+minute (burn-in protection). Instinct-style watches put the date in the round subscreen, the slice to its left, and
+the time big across the middle.
 
 ### Active calories
 

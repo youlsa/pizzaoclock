@@ -25,7 +25,7 @@ ON THE FACE
 MADE FOR YOUR WATCH
 • Round and square screens, AMOLED and MIP
 • Battery-friendly always-on mode on AMOLED watches: a dim clock that moves to protect the screen
-• Instinct: the date sits in the round subscreen
+• Instinct: the date sits in the round subscreen, with a big time below
 
 SETTINGS
 Change the calories per slice in the Garmin Connect app (default: 288 kcal).
@@ -54,7 +54,7 @@ Pizza O'Clock은 오늘 태운 활동 칼로리를 피자 조각으로 보여주
 내 시계에 맞게
 • 원형과 사각형 화면, AMOLED와 MIP 모두 지원
 • AMOLED 시계의 상시 표시 모드: 배터리를 아끼고 화면을 보호하도록 어둡게, 조금씩 움직이는 시계
-• Instinct: 날짜는 오른쪽 위 작은 원형 화면에 표시
+• Instinct: 날짜는 오른쪽 위 작은 원형 화면에, 시간은 가운데 크게 표시
 
 설정
 Garmin Connect 앱에서 한 조각당 칼로리를 바꿀 수 있어요 (기본값 288kcal).
@@ -63,6 +63,16 @@ Pizza O'Clock은 무료 오픈소스입니다: https://github.com/youlsa/pizzaoc
 ```
 
 ## What's New
+
+```
+Version 1.0.1
+• Instinct: bigger time across the middle; the pizza slice moves to the top left.
+```
+
+```
+버전 1.0.1
+• Instinct: 시간을 가운데에 크게 표시하고, 피자 조각은 왼쪽 위로 옮겼습니다.
+```
 
 ```
 Version 1.0.0
