@@ -1,0 +1,538 @@
+{
+ "approachs50": {
+  "folder": "resources-time/b-82",
+  "kind": "bmfont"
+ },
+ "approachs62": {
+  "folder": "resources-time/b-38",
+  "kind": "bmfont"
+ },
+ "approachs7042mm": {
+  "folder": "resources-time/v-BionicBold-155",
+  "kind": "vecfont"
+ },
+ "approachs7047mm": {
+  "folder": "resources-time/v-BionicBold-183",
+  "kind": "vecfont"
+ },
+ "approachs7243mm": {
+  "folder": "resources-time/v-YantramanavRegular-160",
+  "kind": "vecfont"
+ },
+ "approachs7247mm": {
+  "folder": "resources-time/v-YantramanavRegular-174",
+  "kind": "vecfont"
+ },
+ "d2air": {
+  "folder": "resources-time/b-59",
+  "kind": "bmfont"
+ },
+ "d2airx10": {
+  "folder": "resources-time/b-61",
+  "kind": "bmfont"
+ },
+ "d2charlie": {
+  "folder": "resources-time/b-57",
+  "kind": "bmfont"
+ },
+ "d2delta": {
+  "folder": "resources-time/b-57",
+  "kind": "bmfont"
+ },
+ "d2deltapx": {
+  "folder": "resources-time/b-57",
+  "kind": "bmfont"
+ },
+ "d2deltas": {
+  "folder": "resources-time/b-57",
+  "kind": "bmfont"
+ },
+ "d2mach1": {
+  "folder": "resources-time/v-BionicBold-164",
+  "kind": "vecfont"
+ },
+ "d2mach2": {
+  "folder": "resources-time/v-BionicMedium-176",
+  "kind": "vecfont"
+ },
+ "d2mach2pro": {
+  "folder": "resources-time/v-BionicMedium-176",
+  "kind": "vecfont"
+ },
+ "descentg1": {
+  "folder": "resources-time/b-44m",
+  "kind": "bmfont"
+ },
+ "descentg2": {
+  "folder": "resources-time/b-78",
+  "kind": "bmfont"
+ },
+ "descentmk1": {
+  "folder": "resources-time/b-57",
+  "kind": "bmfont"
+ },
+ "descentmk2": {
+  "folder": "resources-time/b-45",
+  "kind": "bmfont"
+ },
+ "descentmk2s": {
+  "folder": "resources-time/b-39",
+  "kind": "bmfont"
+ },
+ "descentmk343mm": {
+  "folder": "resources-time/v-BionicBold-155",
+  "kind": "vecfont"
+ },
+ "descentmk351mm": {
+  "folder": "resources-time/v-BionicBold-183",
+  "kind": "vecfont"
+ },
+ "enduro": {
+  "folder": "resources-time/b-45",
+  "kind": "bmfont"
+ },
+ "enduro3": {
+  "folder": "resources-time/v-BionicSemiBold-80",
+  "kind": "vecfont"
+ },
+ "enduro4": {
+  "folder": "resources-time/v-BionicSemiBold-80",
+  "kind": "vecfont"
+ },
+ "epix2": {
+  "folder": "resources-time/v-BionicBold-164",
+  "kind": "vecfont"
+ },
+ "epix2pro42mm": {
+  "folder": "resources-time/v-BionicBold-155",
+  "kind": "vecfont"
+ },
+ "epix2pro47mm": {
+  "folder": "resources-time/v-BionicBold-121",
+  "kind": "vecfont"
+ },
+ "epix2pro51mm": {
+  "folder": "resources-time/v-BionicBold-183",
+  "kind": "vecfont"
+ },
+ "fenix5": {
+  "folder": "resources-time/b-57",
+  "kind": "bmfont"
+ },
+ "fenix5plus": {
+  "folder": "resources-time/b-57",
+  "kind": "bmfont"
+ },
+ "fenix5s": {
+  "folder": "resources-time/b-51",
+  "kind": "bmfont"
+ },
+ "fenix5splus": {
+  "folder": "resources-time/b-57",
+  "kind": "bmfont"
+ },
+ "fenix5x": {
+  "folder": "resources-time/b-57",
+  "kind": "bmfont"
+ },
+ "fenix5xplus": {
+  "folder": "resources-time/b-57",
+  "kind": "bmfont"
+ },
+ "fenix6": {
+  "folder": "resources-time/b-41",
+  "kind": "bmfont"
+ },
+ "fenix6pro": {
+  "folder": "resources-time/b-41",
+  "kind": "bmfont"
+ },
+ "fenix6s": {
+  "folder": "resources-time/b-39",
+  "kind": "bmfont"
+ },
+ "fenix6spro": {
+  "folder": "resources-time/b-39",
+  "kind": "bmfont"
+ },
+ "fenix6xpro": {
+  "folder": "resources-time/b-45",
+  "kind": "bmfont"
+ },
+ "fenix7": {
+  "folder": "resources-time/v-BionicBold-82",
+  "kind": "vecfont"
+ },
+ "fenix7pro": {
+  "folder": "resources-time/v-BionicBold-82",
+  "kind": "vecfont"
+ },
+ "fenix7pronowifi": {
+  "folder": "resources-time/v-BionicBold-82",
+  "kind": "vecfont"
+ },
+ "fenix7s": {
+  "folder": "resources-time/v-BionicBold-78",
+  "kind": "vecfont"
+ },
+ "fenix7spro": {
+  "folder": "resources-time/v-BionicBold-78",
+  "kind": "vecfont"
+ },
+ "fenix7x": {
+  "folder": "resources-time/v-BionicBold-89",
+  "kind": "vecfont"
+ },
+ "fenix7xpro": {
+  "folder": "resources-time/v-BionicBold-89",
+  "kind": "vecfont"
+ },
+ "fenix7xpronowifi": {
+  "folder": "resources-time/v-BionicBold-89",
+  "kind": "vecfont"
+ },
+ "fenix843mm": {
+  "folder": "resources-time/v-BionicMedium-162",
+  "kind": "vecfont"
+ },
+ "fenix847mm": {
+  "folder": "resources-time/v-BionicMedium-176",
+  "kind": "vecfont"
+ },
+ "fenix8pro47mm": {
+  "folder": "resources-time/v-BionicMedium-176",
+  "kind": "vecfont"
+ },
+ "fenix8solar47mm": {
+  "folder": "resources-time/v-BionicSemiBold-75",
+  "kind": "vecfont"
+ },
+ "fenix8solar51mm": {
+  "folder": "resources-time/v-BionicSemiBold-80",
+  "kind": "vecfont"
+ },
+ "fenix943mm": {
+  "folder": "resources-time/v-BionicMedium-162",
+  "kind": "vecfont"
+ },
+ "fenix947mm": {
+  "folder": "resources-time/v-BionicMedium-176",
+  "kind": "vecfont"
+ },
+ "fenix9pro43mm": {
+  "folder": "resources-time/v-BionicMedium-162",
+  "kind": "vecfont"
+ },
+ "fenix9pro47mm": {
+  "folder": "resources-time/v-BionicMedium-176",
+  "kind": "vecfont"
+ },
+ "fenix9pro51mm": {
+  "folder": "resources-time/v-BionicMedium-176",
+  "kind": "vecfont"
+ },
+ "fenix9prosolar47mm": {
+  "folder": "resources-time/v-BionicSemiBold-75",
+  "kind": "vecfont"
+ },
+ "fenix9prosolar51mm": {
+  "folder": "resources-time/v-BionicSemibold-80",
+  "kind": "vecfont"
+ },
+ "fenixchronos": {
+  "folder": "resources-time/b-51",
+  "kind": "bmfont"
+ },
+ "fenixe": {
+  "folder": "resources-time/v-BionicMedium-162",
+  "kind": "vecfont"
+ },
+ "fr165": {
+  "folder": "resources-time/v-RobotoRegular-125",
+  "kind": "vecfont"
+ },
+ "fr165m": {
+  "folder": "resources-time/v-RobotoRegular-125",
+  "kind": "vecfont"
+ },
+ "fr170": {
+  "folder": "resources-time/v-RobotoRegular-122",
+  "kind": "vecfont"
+ },
+ "fr170m": {
+  "folder": "resources-time/v-RobotoRegular-122",
+  "kind": "vecfont"
+ },
+ "fr245": {
+  "folder": "resources-time/b-37",
+  "kind": "bmfont"
+ },
+ "fr245m": {
+  "folder": "resources-time/b-37",
+  "kind": "bmfont"
+ },
+ "fr255": {
+  "folder": "resources-time/b-36",
+  "kind": "bmfont"
+ },
+ "fr255m": {
+  "folder": "resources-time/b-36",
+  "kind": "bmfont"
+ },
+ "fr255s": {
+  "folder": "resources-time/b-36",
+  "kind": "bmfont"
+ },
+ "fr255sm": {
+  "folder": "resources-time/b-36",
+  "kind": "bmfont"
+ },
+ "fr265": {
+  "folder": "resources-time/v-RobotoRegular-135",
+  "kind": "vecfont"
+ },
+ "fr265s": {
+  "folder": "resources-time/v-RobotoRegular-113",
+  "kind": "vecfont"
+ },
+ "fr55": {
+  "folder": "resources-time/b-49",
+  "kind": "bmfont"
+ },
+ "fr57042mm": {
+  "folder": "resources-time/v-RobotoRegular-122",
+  "kind": "vecfont"
+ },
+ "fr57047mm": {
+  "folder": "resources-time/v-RobotoRegular-142",
+  "kind": "vecfont"
+ },
+ "fr645": {
+  "folder": "resources-time/b-57",
+  "kind": "bmfont"
+ },
+ "fr645m": {
+  "folder": "resources-time/b-57",
+  "kind": "bmfont"
+ },
+ "fr70": {
+  "folder": "resources-time/v-RobotoRegular-122",
+  "kind": "vecfont"
+ },
+ "fr745": {
+  "folder": "resources-time/b-37",
+  "kind": "bmfont"
+ },
+ "fr935": {
+  "folder": "resources-time/b-57",
+  "kind": "bmfont"
+ },
+ "fr945": {
+  "folder": "resources-time/b-37",
+  "kind": "bmfont"
+ },
+ "fr945lte": {
+  "folder": "resources-time/b-37",
+  "kind": "bmfont"
+ },
+ "fr955": {
+  "folder": "resources-time/v-RobotoCondensedBold-59",
+  "kind": "vecfont"
+ },
+ "fr965": {
+  "folder": "resources-time/v-RobotoRegular-148",
+  "kind": "vecfont"
+ },
+ "fr970": {
+  "folder": "resources-time/v-RobotoRegular-142",
+  "kind": "vecfont"
+ },
+ "instinct2": {
+  "folder": "resources-time/b-44m",
+  "kind": "bmfont"
+ },
+ "instinct2s": {
+  "folder": "resources-time/b-39m",
+  "kind": "bmfont"
+ },
+ "instinct2x": {
+  "folder": "resources-time/b-44m",
+  "kind": "bmfont"
+ },
+ "instinct3amoled45mm": {
+  "folder": "resources-time/b-77",
+  "kind": "bmfont"
+ },
+ "instinct3amoled50mm": {
+  "folder": "resources-time/b-84",
+  "kind": "bmfont"
+ },
+ "instinct3solar45mm": {
+  "folder": "resources-time/b-44m",
+  "kind": "bmfont"
+ },
+ "instinctcrossover": {
+  "folder": "resources-time/b-30m",
+  "kind": "bmfont"
+ },
+ "instinctcrossoveramoled": {
+  "folder": "resources-time/b-77",
+  "kind": "bmfont"
+ },
+ "instincte40mm": {
+  "folder": "resources-time/b-39m",
+  "kind": "bmfont"
+ },
+ "instincte45mm": {
+  "folder": "resources-time/b-44m",
+  "kind": "bmfont"
+ },
+ "legacyherocaptainmarvel": {
+  "folder": "resources-time/b-32",
+  "kind": "bmfont"
+ },
+ "legacyherofirstavenger": {
+  "folder": "resources-time/b-38",
+  "kind": "bmfont"
+ },
+ "legacysagadarthvader": {
+  "folder": "resources-time/b-38",
+  "kind": "bmfont"
+ },
+ "legacysagarey": {
+  "folder": "resources-time/b-32",
+  "kind": "bmfont"
+ },
+ "marq2": {
+  "folder": "resources-time/v-BionicBold-157",
+  "kind": "vecfont"
+ },
+ "marq2aviator": {
+  "folder": "resources-time/v-BionicBold-157",
+  "kind": "vecfont"
+ },
+ "marq3": {
+  "folder": "resources-time/v-BionicMedium-176",
+  "kind": "vecfont"
+ },
+ "marqadventurer": {
+  "folder": "resources-time/b-38",
+  "kind": "bmfont"
+ },
+ "marqathlete": {
+  "folder": "resources-time/b-38",
+  "kind": "bmfont"
+ },
+ "marqaviator": {
+  "folder": "resources-time/b-38",
+  "kind": "bmfont"
+ },
+ "marqcaptain": {
+  "folder": "resources-time/b-38",
+  "kind": "bmfont"
+ },
+ "marqcommander": {
+  "folder": "resources-time/b-38",
+  "kind": "bmfont"
+ },
+ "marqdriver": {
+  "folder": "resources-time/b-38",
+  "kind": "bmfont"
+ },
+ "marqexpedition": {
+  "folder": "resources-time/b-38",
+  "kind": "bmfont"
+ },
+ "marqgolfer": {
+  "folder": "resources-time/b-38",
+  "kind": "bmfont"
+ },
+ "venu": {
+  "folder": "resources-time/b-59",
+  "kind": "bmfont"
+ },
+ "venu2": {
+  "folder": "resources-time/b-61",
+  "kind": "bmfont"
+ },
+ "venu2plus": {
+  "folder": "resources-time/b-61",
+  "kind": "bmfont"
+ },
+ "venu2s": {
+  "folder": "resources-time/b-52",
+  "kind": "bmfont"
+ },
+ "venu3": {
+  "folder": "resources-time/v-YantramanavRegular-133",
+  "kind": "vecfont"
+ },
+ "venu3s": {
+  "folder": "resources-time/v-YantramanavRegular-115",
+  "kind": "vecfont"
+ },
+ "venu441mm": {
+  "folder": "resources-time/v-RobotoCondensedBold-122",
+  "kind": "vecfont"
+ },
+ "venu445mm": {
+  "folder": "resources-time/v-YantramanavRegular-174",
+  "kind": "vecfont"
+ },
+ "venud": {
+  "folder": "resources-time/b-59",
+  "kind": "bmfont"
+ },
+ "venusq": {
+  "folder": "resources-time/b-44",
+  "kind": "bmfont"
+ },
+ "venusq2": {
+  "folder": "resources-time/b-61",
+  "kind": "bmfont"
+ },
+ "venusq2m": {
+  "folder": "resources-time/b-61",
+  "kind": "bmfont"
+ },
+ "venusqm": {
+  "folder": "resources-time/b-44",
+  "kind": "bmfont"
+ },
+ "venux1": {
+  "folder": "resources-time/v-YantramanavRegular-174",
+  "kind": "vecfont"
+ },
+ "vivoactive3": {
+  "folder": "resources-time/b-48",
+  "kind": "bmfont"
+ },
+ "vivoactive3d": {
+  "folder": "resources-time/b-48",
+  "kind": "bmfont"
+ },
+ "vivoactive3m": {
+  "folder": "resources-time/b-48",
+  "kind": "bmfont"
+ },
+ "vivoactive3mlte": {
+  "folder": "resources-time/b-48",
+  "kind": "bmfont"
+ },
+ "vivoactive4": {
+  "folder": "resources-time/b-38",
+  "kind": "bmfont"
+ },
+ "vivoactive4s": {
+  "folder": "resources-time/b-32",
+  "kind": "bmfont"
+ },
+ "vivoactive5": {
+  "folder": "resources-time/b-56",
+  "kind": "bmfont"
+ },
+ "vivoactive6": {
+  "folder": "resources-time/v-RobotoCondensedBold-122",
+  "kind": "vecfont"
+ }
+}

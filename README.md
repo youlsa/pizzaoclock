@@ -9,7 +9,8 @@ slices. It is the watch-face sibling of the
 ## What it shows
 
 - The date and a big clock.
-- Today's slice, filling from the tip to the crust as you burn active calories. Every
+- Today's slice, filling in a round arc from the tip outwards (like a pie eaten from the
+  middle) as you burn active calories. Every
   288 kcal earns one slice; whole slices are counted in the orange badge.
 - `1.6 slices`, then active kcal, steps and battery.
 
@@ -63,6 +64,14 @@ Forerunner 45, Swim 2) are left out.
   `python3 art/make_mono.py resources-mono/drawables 54,70,90,116 --dark`: a white slice with
   black toppings, and the part not earned yet as a white outline. `art/make_icons.py` adds the
   folder to those devices in `monkey.jungle`.
+- Time font: about 15% taller than the system number font 1.0.2 used.
+  `python3 art/make_timefont.py` reads `art/time_measure.txt` (the digit height 1.0.2 drew on
+  each device, measured in the simulator) and writes `resources-time/`: watches with scalable
+  system fonts get their own number typeface at a larger size (`v-<face>-<size>`, used through
+  `Graphics.getVectorFont`), the others a bitmap font with only 0-9 and ':' from Roboto
+  Condensed Bold (`b-<height>`, `m` = 1-bit; `art/fonts/`, SIL Open Font License). Run
+  `art/make_icons.py` afterwards: it adds each device's folder and its `(:vecfont)` or
+  `(:bmfont)` code to `monkey.jungle`.
 - Launcher icons: `python3 art/make_icons.py` draws one per device icon size into
   `resources-icon-<W>x<H>/` and rewrites the generated block in `monkey.jungle`.
 - Store icons: `python3 art/make_store_icon.py store`.
@@ -71,7 +80,7 @@ Forerunner 45, Swim 2) are left out.
 
 ```
 manifest.xml                 app id, version, devices, permissions (UserProfile)
-monkey.jungle                build configuration (per-device icon folders)
+monkey.jungle                build configuration (per-device icon and time font folders)
 build.sh                     build / export helper
 source/
   PizzaFaceApp.mc            application entry point

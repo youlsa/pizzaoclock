@@ -70,13 +70,17 @@ def mono(d):
     # art/make_mono.py
     return json.load(open(f'{DEVICES}/{d}/compiler.json')).get('bitsPerPixel') == 1
 
+# Big time font per device, from art/make_timefont.py: its folder, and which loadTimeFont()
+# to compile (the other one is excluded).
+TIME = json.load(open(f'{ROOT}/art/time_fonts.json'))
 lines = []
 for d in ids:
     extra = (['resources-ciq1'] if d in CIQ1 else []) + \
             (['resources-mono'] if mono(d) else []) + \
-            ([f'resources-icon-{sizes[d][0]}x{sizes[d][1]}'] if sizes[d] != default else [])
-    if extra:
-        lines.append(f'{d}.resourcePath = $({d}.resourcePath);' + ';'.join(extra))
+            ([f'resources-icon-{sizes[d][0]}x{sizes[d][1]}'] if sizes[d] != default else []) + \
+            [TIME[d]['folder']]
+    lines.append(f'{d}.resourcePath = $({d}.resourcePath);' + ';'.join(extra))
+    lines.append(f'{d}.excludeAnnotations = ' + ('bmfont' if TIME[d]['kind'] == 'vecfont' else 'vecfont'))
 jungle = open(f'{ROOT}/monkey.jungle').read()
 block = BEGIN + '\n' + '\n'.join(lines) + '\n' + END
 if BEGIN in jungle:

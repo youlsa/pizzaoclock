@@ -65,6 +65,20 @@ Pizza O'Clock은 무료 오픈소스입니다: https://github.com/youlsa/pizzaoc
 ## What's New
 
 ```
+Version 1.0.3
+• Bigger time on every watch, about 15% taller.
+• The slice now fills in a round arc from its tip, like a pie eaten from the middle, instead of a straight cut.
+• Instinct: the slice moves a little to the left.
+```
+
+```
+버전 1.0.3
+• 모든 시계에서 시간 글자를 약 15% 더 크게 키웠습니다.
+• 피자 조각이 직선으로 잘리지 않고, 꼭지점에서부터 둥근 원호를 그리며 채워집니다.
+• Instinct: 피자 조각을 조금 왼쪽으로 옮겼습니다.
+```
+
+```
 Version 1.0.2
 • Instinct and other black-and-white watches: new crisp black-and-white pizza art. The part you have not earned yet shows as an outline.
 ```

@@ -1,0 +1,5 @@
+<!-- Scalable system font for the big time, made by art/make_timefont.py -->
+<strings>
+    <string id="TimeFace">RobotoRegular</string>
+    <string id="TimeSize">148</string>
+</strings>

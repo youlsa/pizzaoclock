@@ -1,0 +1,4 @@
+<!-- Big time digits, made by art/make_timefont.py (Roboto Condensed Bold, OFL) -->
+<fonts>
+    <font id="Time" filename="time.fnt" antialias="true" />
+</fonts>

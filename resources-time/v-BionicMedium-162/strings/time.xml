@@ -1,0 +1,5 @@
+<!-- Scalable system font for the big time, made by art/make_timefont.py -->
+<strings>
+    <string id="TimeFace">BionicMedium</string>
+    <string id="TimeSize">162</string>
+</strings>

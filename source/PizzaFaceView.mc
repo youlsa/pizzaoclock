@@ -15,6 +15,10 @@ const DEFAULT_KCAL_PER_SLICE = 288.0;
 const SHOT_KCAL = -1.0;    // >= 0: pretend this many active kcal were burned today
 const SHOT_SLEEP = false;  // true: draw the low-power (always-on) screen
 
+// Radius (as a share of the tip-to-crust distance) that holds 0%, 10%, ... 100% of the
+// slice's area, measured on the slice art; drawFilled interpolates between them.
+const ARC_R = [0.0, 0.234, 0.364, 0.467, 0.558, 0.637, 0.709, 0.776, 0.838, 0.898, 1.0];
+
 const C_ACCENT = 0xFFAA00;
 const C_DIM = 0xAAAAAA;
 
@@ -47,6 +51,7 @@ class PizzaFaceView extends WatchUi.WatchFace {
     hidden var mSleep = false;
     hidden var mBurnIn = false;
     hidden var mSub = null;   // Instinct-style round subscreen (top right), or null
+    hidden var mTimeFont = null;  // the big time font (see art/make_timefont.py), or null
 
     function initialize() {
         WatchFace.initialize();
@@ -77,6 +82,34 @@ class PizzaFaceView extends WatchUi.WatchFace {
         }
         mColor = WatchUi.loadResource(pick[0]);
         mGhost = WatchUi.loadResource(pick[1]);
+        mTimeFont = loadTimeFont();
+    }
+
+    // Watches with scalable system fonts: their own number typeface at the size in
+    // resources-time (about 15% taller than the old system number font).
+    (:vecfont)
+    hidden function loadTimeFont() {
+        if (Graphics has :getVectorFont) {
+            return Graphics.getVectorFont({
+                :face => WatchUi.loadResource(Rez.Strings.TimeFace),
+                :size => WatchUi.loadResource(Rez.Strings.TimeSize).toNumber()});
+        }
+        return null;
+    }
+
+    // Other watches: a bitmap font with only the digits and ':', sized for the watch.
+    (:bmfont)
+    hidden function loadTimeFont() {
+        return WatchUi.loadResource(Rez.Fonts.Time);
+    }
+
+    // The big time font if it fits in maxW, else the largest system number font within sysW.
+    hidden function timeFont(dc, t, maxW, sysW) {
+        if (mTimeFont != null && dc.getTextWidthInPixels(t, mTimeFont) <= maxW) {
+            return mTimeFont;
+        }
+        return fitFont(dc, t, sysW,
+            [Graphics.FONT_NUMBER_THAI_HOT, Graphics.FONT_NUMBER_HOT, Graphics.FONT_NUMBER_MEDIUM]);
     }
 
     function onEnterSleep() {
@@ -155,9 +188,8 @@ class PizzaFaceView extends WatchUi.WatchFace {
             dc.drawText(cx, mH * 0.15, Graphics.FONT_TINY, dateString(), Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
             var t = timeString();
             dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(cx, mH * 0.31, fitFont(dc, t, mW * 0.62,
-                [Graphics.FONT_NUMBER_THAI_HOT, Graphics.FONT_NUMBER_HOT, Graphics.FONT_NUMBER_MEDIUM]),
-                t, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+            dc.drawText(cx, mH * 0.31, timeFont(dc, t, mW * 0.78, mW * 0.62), t,
+                Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
             drawSlice(dc, cx, mH * 0.58, n);
         }
 
@@ -206,16 +238,15 @@ class PizzaFaceView extends WatchUi.WatchFace {
         // keep the slice's badge clear of the subscreen ring and the slice off the top corner
         var sw = mColor.getWidth();
         var cx = (left + right) / 2;
-        var maxCx = mSub.x - sw * 0.42 - mW * 0.08;
+        var maxCx = mSub.x - sw * 0.42 - mW * 0.12;
         if (cx > maxCx) {
             cx = maxCx;
         }
         drawSlice(dc, cx, sy + mSub.height * 0.12, n);
         var t = timeString();
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(mW / 2, mH * 0.565, fitFont(dc, t, mW * 0.84,
-            [Graphics.FONT_NUMBER_THAI_HOT, Graphics.FONT_NUMBER_HOT, Graphics.FONT_NUMBER_MEDIUM]),
-            t, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        dc.drawText(mW / 2, mH * 0.565, timeFont(dc, t, mW * 0.94, mW * 0.84), t,
+            Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
     }
 
     // The current slice fills from the tip to the crust; whole slices go in a badge.
@@ -228,10 +259,7 @@ class PizzaFaceView extends WatchUi.WatchFace {
         var y = (cy - sh / 2).toNumber();
         dc.drawBitmap(x, y, mGhost);
         if (frac > 0) {
-            // The slice is roughly a triangle with its tip on the left: area grows with width squared.
-            dc.setClip(x, y, (sw * Math.sqrt(frac)).toNumber() + 1, sh);
-            dc.drawBitmap(x, y, mColor);
-            dc.clearClip();
+            drawFilled(dc, x, y, sw, sh, frac);
         }
         if (whole > 0) {
             var s = whole.toString();
@@ -247,6 +275,35 @@ class PizzaFaceView extends WatchUi.WatchFace {
             dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
             dc.drawText(bx, by, font, s, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
         }
+    }
+
+    // Colours the part of the slice within a circle around its tip (bottom left), as if the
+    // pizza were eaten from the middle of the pie outwards; the edge is a round arc. The radius
+    // comes from ARC_R so that the coloured area matches the fraction earned.
+    hidden function drawFilled(dc, x, y, sw, sh, frac) {
+        var t = frac * 10.0;
+        var i = t.toNumber();
+        if (i > 9) {
+            i = 9;
+        }
+        var r = 0.97 * sw * (ARC_R[i] + (ARC_R[i + 1] - ARC_R[i]) * (t - i));
+        var tx = x + 0.03 * sw;
+        var ty = y + 0.95 * sh;
+        // one clipped copy of the bitmap per strip of rows, each strip as wide as the circle there
+        var step = (sh >= 90) ? 2 : 1;
+        for (var row = 0; row < sh; row += step) {
+            var dy = ty - (y + row + step / 2.0);
+            var q = r * r - dy * dy;
+            if (q <= 0) {
+                continue;
+            }
+            var cw = (tx + Math.sqrt(q) - x + 0.5).toNumber();
+            if (cw > 0) {
+                dc.setClip(x, y + row, cw, step);
+                dc.drawBitmap(x, y, mColor);
+            }
+        }
+        dc.clearClip();
     }
 
     // Always-on screen on AMOLED watches: only the time, dim grey, moved a little every minute
