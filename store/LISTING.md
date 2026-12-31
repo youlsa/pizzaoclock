@@ -28,7 +28,9 @@ MADE FOR YOUR WATCH
 • Instinct: the date sits in the round subscreen, with a big time below
 
 SETTINGS
-Change the calories per slice in the Garmin Connect app (default: 288 kcal).
+In the Garmin Connect app:
+• Calories per slice (default: 288 kcal)
+• Color theme: Classic (black), Cream, or Margherita (basil green with tomato red). Black-and-white watches keep the classic look.
 
 Pizza O'Clock is free and open source: https://github.com/youlsa/pizzaoclock
 ```
@@ -57,7 +59,9 @@ Pizza O'Clock은 오늘 태운 활동 칼로리를 피자 조각으로 보여주
 • Instinct: 날짜는 오른쪽 위 작은 원형 화면에, 시간은 가운데 크게 표시
 
 설정
-Garmin Connect 앱에서 한 조각당 칼로리를 바꿀 수 있어요 (기본값 288kcal).
+Garmin Connect 앱에서 바꿀 수 있어요.
+• 한 조각당 칼로리 (기본값 288kcal)
+• 색상 테마: 클래식(검정), 크림, 마르게리타(바질 초록에 토마토 빨강). 흑백 시계는 클래식 그대로예요.
 
 Pizza O'Clock은 무료 오픈소스입니다: https://github.com/youlsa/pizzaoclock
 ```
@@ -65,14 +69,20 @@ Pizza O'Clock은 무료 오픈소스입니다: https://github.com/youlsa/pizzaoc
 ## What's New
 
 ```
-Version 1.0.3
+Version 1.1.0
+• Color themes: Classic (black), Cream, and Margherita. Pick one in the Garmin Connect app.
+
+1.0.3
 • Bigger time on every watch, about 15% taller.
 • The slice now fills in a round arc from its tip, like a pie eaten from the middle, instead of a straight cut.
 • Instinct: the slice moves a little to the left.
 ```
 
 ```
-버전 1.0.3
+버전 1.1.0
+• 색상 테마: 클래식(검정), 크림, 마르게리타. Garmin Connect 앱에서 고를 수 있어요.
+
+1.0.3
 • 모든 시계에서 시간 글자를 약 15% 더 크게 키웠습니다.
 • 피자 조각이 직선으로 잘리지 않고, 꼭지점에서부터 둥근 원호를 그리며 채워집니다.
 • Instinct: 피자 조각을 조금 왼쪽으로 옮겼습니다.
@@ -115,7 +125,7 @@ Version 1.0.0
 | `store-icon-500.png` | App icon (500x500) |
 | `cover-500.png` | Cover image (500x500): the fenix 7 from 03-badge on white |
 | `store-icon-128.png` | On-device store icon (128x128, optional) |
-| `01-pizza-oclock.png` ... `06-wanna-pizza.png` | Screenshots (800x1000, each under 150 KB) |
+| `01-pizza-oclock.png` ... `07-themes.png` | Screenshots (800x1000, each under 150 KB); 07 shows the three colour themes |
 
 ## Category and permissions
 

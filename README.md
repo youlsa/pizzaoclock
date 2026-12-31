@@ -33,6 +33,13 @@ active = calories today - BMR x (time since midnight / 24 h)
 | Setting | Default | Range |
 |---|---|---|
 | Calories per slice (kcal) | 288 | 10-5000 |
+| Color theme | Classic | Classic (black), Cream, Margherita |
+
+Themes are the `THEMES` table in `source/PizzaFaceView.mc` (background, time, accent, dim
+text, badge text). Their colours are picked so they still read right on 64-colour MIP screens.
+Black-and-white screens always use Classic: `resources-mono/strings` sets `Themes` to `0`,
+since the 1-bit slice art is drawn for black. The always-on screen of AMOLED watches stays
+black in every theme. `SHOT_THEME` forces a theme for screenshots.
 
 ## Building
 

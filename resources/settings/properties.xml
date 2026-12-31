@@ -1,4 +1,6 @@
 <properties>
     <!-- Active calories (kcal) burned to earn one slice. 288 kcal is a typical slice of pizza. -->
     <property id="kcalPerSlice" type="number">288</property>
+    <!-- Colour theme: 0 Classic (black), 1 Cream, 2 Margherita. Ignored on black-and-white screens. -->
+    <property id="theme" type="number">0</property>
 </properties>

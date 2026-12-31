@@ -2,4 +2,11 @@
     <setting propertyKey="@Properties.kcalPerSlice" title="@Strings.kcalTitle" prompt="@Strings.kcalPrompt">
         <settingConfig type="numeric" min="10" max="5000" errorMessage="@Strings.kcalError" />
     </setting>
+    <setting propertyKey="@Properties.theme" title="@Strings.themeTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.themeClassic</listEntry>
+            <listEntry value="1">@Strings.themeCream</listEntry>
+            <listEntry value="2">@Strings.themeMargherita</listEntry>
+        </settingConfig>
+    </setting>
 </settings>

@@ -3,4 +3,10 @@
     <string id="kcalTitle">Calories per slice (kcal)</string>
     <string id="kcalPrompt">Active kcal you need to burn to earn one slice. Default: 288</string>
     <string id="kcalError">Enter a number from 10 to 5000</string>
+    <string id="themeTitle">Color theme</string>
+    <string id="themeClassic">Classic (black)</string>
+    <string id="themeCream">Cream</string>
+    <string id="themeMargherita">Margherita</string>
+    <!-- "0" on black-and-white screens (resources-mono): the theme setting is ignored there -->
+    <string id="Themes">1</string>
 </strings>

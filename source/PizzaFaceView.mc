@@ -19,8 +19,14 @@ const SHOT_SLEEP = false;  // true: draw the low-power (always-on) screen
 // slice's area, measured on the slice art; drawFilled interpolates between them.
 const ARC_R = [0.0, 0.234, 0.364, 0.467, 0.558, 0.637, 0.709, 0.776, 0.838, 0.898, 1.0];
 
-const C_ACCENT = 0xFFAA00;
-const C_DIM = 0xAAAAAA;
+// Colour themes (the "theme" setting): background, time, accent (label and badge), dim text,
+// text on the badge. Black-and-white screens always use the first one.
+const THEMES = [
+    [0x000000, 0xFFFFFF, 0xFFAA00, 0xAAAAAA, 0x000000],   // Classic: black
+    [0xFAF3E4, 0x24190F, 0xD9480F, 0x7A6555, 0xFFFFFF],   // Cream: light paper
+    [0x1E4D22, 0xFFF8E7, 0xFF5A4E, 0xB9D8B0, 0xFFFFFF],   // Margherita: basil, mozzarella, tomato
+];
+const SHOT_THEME = -1;     // >= 0: use this theme whatever the setting
 
 // The "Calories per slice" setting, or the default if it is unset or invalid.
 function readKcalPerSlice() {
@@ -39,6 +45,23 @@ function readKcalPerSlice() {
     return DEFAULT_KCAL_PER_SLICE;
 }
 
+// The "Color theme" setting (index into THEMES), 0 if unset, invalid, or a 1-bit screen.
+function readTheme() {
+    if (WatchUi.loadResource(Rez.Strings.Themes).equals("0")) {
+        return 0;
+    }
+    if (SHOT_THEME >= 0) {
+        return SHOT_THEME;
+    }
+    var v = null;
+    try {
+        v = Application.Properties.getValue("theme");
+    } catch (e) {
+        v = null;
+    }
+    return (v instanceof Lang.Number && v >= 0 && v < THEMES.size()) ? v : 0;
+}
+
 // "Slice" watch face: big time, today's pizza slice filling up below it as active calories
 // are burned, the number of whole slices in a badge, then kcal / steps / battery.
 class PizzaFaceView extends WatchUi.WatchFace {
@@ -52,16 +75,32 @@ class PizzaFaceView extends WatchUi.WatchFace {
     hidden var mBurnIn = false;
     hidden var mSub = null;   // Instinct-style round subscreen (top right), or null
     hidden var mTimeFont = null;  // the big time font (see art/make_timefont.py), or null
+    hidden var mBg = 0x000000;    // colours of the theme in use (see THEMES)
+    hidden var mFg = 0xFFFFFF;
+    hidden var mAccent = 0xFFAA00;
+    hidden var mDim = 0xAAAAAA;
+    hidden var mBadgeText = 0x000000;
 
     function initialize() {
         WatchFace.initialize();
         mKcalPerSlice = readKcalPerSlice();
+        applyTheme();
         var s = System.getDeviceSettings();
         mBurnIn = (s has :requiresBurnInProtection) && s.requiresBurnInProtection;
     }
 
     function onSettingsChanged() {
         mKcalPerSlice = readKcalPerSlice();
+        applyTheme();
+    }
+
+    hidden function applyTheme() {
+        var t = THEMES[readTheme()];
+        mBg = t[0];
+        mFg = t[1];
+        mAccent = t[2];
+        mDim = t[3];
+        mBadgeText = t[4];
     }
 
     function onLayout(dc) {
@@ -171,12 +210,14 @@ class PizzaFaceView extends WatchUi.WatchFace {
     }
 
     function onUpdate(dc) {
-        dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
-        dc.clear();
         if ((mSleep || SHOT_SLEEP) && mBurnIn) {
+            dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
+            dc.clear();
             drawLowPower(dc);
             return;
         }
+        dc.setColor(mBg, mBg);
+        dc.clear();
         var cx = mW / 2;
         var kcal = activeKcal();
         var n = kcal / mKcalPerSlice;
@@ -184,16 +225,16 @@ class PizzaFaceView extends WatchUi.WatchFace {
         if (mSub != null) {
             drawWithSubscreen(dc, n);
         } else {
-            dc.setColor(C_DIM, Graphics.COLOR_TRANSPARENT);
+            dc.setColor(mDim, Graphics.COLOR_TRANSPARENT);
             dc.drawText(cx, mH * 0.15, Graphics.FONT_TINY, dateString(), Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
             var t = timeString();
-            dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+            dc.setColor(mFg, Graphics.COLOR_TRANSPARENT);
             dc.drawText(cx, mH * 0.31, timeFont(dc, t, mW * 0.78, mW * 0.62), t,
                 Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
             drawSlice(dc, cx, mH * 0.58, n);
         }
 
-        dc.setColor(C_ACCENT, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(mAccent, Graphics.COLOR_TRANSPARENT);
         var label = n.format("%.1f") + ((n >= 0.95 && n < 1.05) ? " slice" : " slices");
         dc.drawText(cx, mH * 0.76, Graphics.FONT_SMALL, label, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
         var info = ActivityMonitor.getInfo();
@@ -218,7 +259,7 @@ class PizzaFaceView extends WatchUi.WatchFace {
                 break;
             }
         }
-        dc.setColor(C_DIM, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(mDim, Graphics.COLOR_TRANSPARENT);
         dc.drawText(cx, y, Graphics.FONT_XTINY, line, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
     }
 
@@ -228,7 +269,7 @@ class PizzaFaceView extends WatchUi.WatchFace {
         var sx = mSub.x + mSub.width / 2.0;
         var sy = mSub.y + mSub.height / 2.0;
         var d = Gregorian.info(Time.now(), Time.FORMAT_MEDIUM);
-        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(mFg, Graphics.COLOR_TRANSPARENT);
         dc.drawText(sx, sy - mSub.height * 0.2, Graphics.FONT_XTINY, d.day_of_week.toString().toUpper(),
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
         dc.drawText(sx, sy + mSub.height * 0.15, Graphics.FONT_SMALL, d.day.toString(),
@@ -244,7 +285,7 @@ class PizzaFaceView extends WatchUi.WatchFace {
         }
         drawSlice(dc, cx, sy + mSub.height * 0.12, n);
         var t = timeString();
-        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(mFg, Graphics.COLOR_TRANSPARENT);
         dc.drawText(mW / 2, mH * 0.565, timeFont(dc, t, mW * 0.94, mW * 0.84), t,
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
     }
@@ -268,11 +309,11 @@ class PizzaFaceView extends WatchUi.WatchFace {
             var r = (dims[1] * 0.55 > dims[0] * 0.5 + 3) ? dims[1] * 0.55 : dims[0] * 0.5 + 3;
             var bx = x + sw * 0.92;
             var by = y + sh * 0.12;
-            dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
+            dc.setColor(mBg, Graphics.COLOR_TRANSPARENT);
             dc.fillCircle(bx, by, r + 2);
-            dc.setColor(C_ACCENT, Graphics.COLOR_TRANSPARENT);
+            dc.setColor(mAccent, Graphics.COLOR_TRANSPARENT);
             dc.fillCircle(bx, by, r);
-            dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
+            dc.setColor(mBadgeText, Graphics.COLOR_TRANSPARENT);
             dc.drawText(bx, by, font, s, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
         }
     }
