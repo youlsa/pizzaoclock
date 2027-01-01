@@ -9,7 +9,7 @@ Pizza O’Clock
 ```
 It's pizza o'clock!
 
-Pizza O'Clock is a fun watch face that turns the active calories you burn today into pizza slices. From the makers of the Wanna Pizza? data field.
+Pizza O'Clock is a fun watch face that turns the active calories you burn today into pizza slices: a calorie tracker with a tasty reward for every step, walk, run and workout. From the makers of the Wanna Pizza? data field.
 
 HOW IT WORKS
 • Every 288 active kcal = 1 slice of pizza.
@@ -32,6 +32,9 @@ In the Garmin Connect app:
 • Calories per slice (default: 288 kcal)
 • Color theme: Classic (black), Cream, or Margherita (basil green with tomato red). Black-and-white watches keep the classic look.
 
+ALSO FROM US
+Wanna Pizza? – the data field that counts your pizza slices live during a run, ride or workout.
+
 Pizza O'Clock is free and open source: https://github.com/youlsa/pizzaoclock
 ```
 
@@ -40,7 +43,7 @@ Pizza O'Clock is free and open source: https://github.com/youlsa/pizzaoclock
 ```
 피자 먹을 시간이에요!
 
-Pizza O'Clock은 오늘 태운 활동 칼로리를 피자 조각으로 보여주는 재미있는 워치페이스입니다. Wanna Pizza? 데이터 필드를 만든 팀의 새 워치페이스예요.
+Pizza O'Clock은 오늘 태운 활동 칼로리를 피자 조각으로 보여주는 재미있는 워치페이스입니다. 걷기, 러닝, 운동으로 움직인 만큼 피자가 쌓이는 칼로리 트래커예요. Wanna Pizza? 데이터 필드를 만든 팀의 새 워치페이스예요.
 
 이렇게 동작해요
 • 활동 칼로리 288kcal = 피자 1조각
@@ -62,6 +65,9 @@ Pizza O'Clock은 오늘 태운 활동 칼로리를 피자 조각으로 보여주
 Garmin Connect 앱에서 바꿀 수 있어요.
 • 한 조각당 칼로리 (기본값 288kcal)
 • 색상 테마: 클래식(검정), 크림, 마르게리타(바질 초록에 토마토 빨강). 흑백 시계는 클래식 그대로예요.
+
+함께 쓰면 좋은 앱
+Wanna Pizza? – 러닝, 자전거, 운동 중에 피자 조각을 실시간으로 세어 주는 데이터 필드.
 
 Pizza O'Clock은 무료 오픈소스입니다: https://github.com/youlsa/pizzaoclock
 ```
